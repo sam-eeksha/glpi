@@ -155,6 +155,7 @@ class Dashboard extends CommonDBTM
     {
         $this->load();
         return $this->fields['name'] ?? "";
+        
     }
 
     /**
