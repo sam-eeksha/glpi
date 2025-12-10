@@ -100,6 +100,7 @@
    }) %}
 {% endif %}
 
+{% if item.getType() != 'Ticket' %}
 {{ fields.field(
    'priority',
    item.dropdownPriority({
@@ -111,6 +112,8 @@
    __('Priority'),
    field_options
 ) }}
+{% endif %}
+
 
 <script type="text/javascript">
 $(function() {

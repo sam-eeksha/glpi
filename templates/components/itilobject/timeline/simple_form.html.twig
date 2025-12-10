@@ -69,6 +69,8 @@
          __('Title'),
          field_options|merge({
              maxlength: 255,
+             required: (item.getType() == 'Ticket'),
+            
          })
       ) }}
 
@@ -79,7 +81,7 @@
       {% if item.input._filename is defined %}
          {% set uploads = uploads|merge({'_filename': item.input._filename, '_tag_filename': item.input._tag_filename}) %}
       {% endif %}
-
+      
       {{ fields.textareaField(
          'content',
          item.fields['content'],
@@ -91,6 +93,7 @@
             'entities_id': item.isNewItem() ? entities_id : item.fields['entities_id'],
             'uploads': uploads,
             'add_field_class': 'col-12 itil-textarea-content',
+            
          })
       ) }}
    </div>
