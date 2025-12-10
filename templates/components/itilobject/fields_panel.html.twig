@@ -197,6 +197,7 @@
             </span>
 
             {# status #}
+            
             {{ include('components/itilobject/fields/status.html.twig') }}
 
             {# validation #}
@@ -218,7 +219,7 @@
                   })
                ) }}
             {% endif %}
-
+            
             {{ include('components/itilobject/fields/priority_matrix.html.twig') }}
 
             {% if item.isField('locations_id') %}
@@ -260,7 +261,7 @@
             {% endif %}
 
             {% if item.isField('externalid') %}
-               {{ fields.textField('externalid', item.fields['externalid'], __('External ID'), field_options) }}
+               {{ fields.textField('externalid', item.fields['externalid'], __('External ID')) }}
             {% endif %}
 
             {{ call_plugin_hook(constant('Glpi\\Plugin\\Hooks::POST_ITEM_FORM'), {"item": item, 'options': params}) }}
@@ -531,5 +532,9 @@ var reloadCategory = function() {
             'value': {{ item.fields['itilcategories_id'] }},
         }
     );
+
+//Reload priority matrix to reflect urgency visibility changes based on category
+    //location.reload();
+   
 };
 </script>

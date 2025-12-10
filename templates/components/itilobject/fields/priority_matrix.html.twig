@@ -47,6 +47,18 @@
    }) %}
 {% endif %}
 
+
+
+
+
+
+{% set category_id = item.fields['itilcategories_id'] ?? 0 %}
+{% set is_ticket = (item.getType() == 'Ticket') %}
+{% set should_hide_urgency = (is_ticket and category_id == 5) %}
+
+
+
+{% if not should_hide_urgency %}
 {{ fields.field(
    'urgency',
    item.dropdownUrgency({
@@ -60,6 +72,7 @@
       'id': 'dropdown_urgency' ~ field_options.rand,
    })
 ) }}
+{% endif %}
 
 {% set impact_options = field_options %}
 {% if field_options.fields_template.isMandatoryField('impact') %}
