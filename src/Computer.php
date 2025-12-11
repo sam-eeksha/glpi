@@ -681,9 +681,27 @@ class Computer extends CommonDBTM implements AssignableItemInterface, DCBreadcru
 
         $tab = array_merge($tab, Item_RemoteManagement::rawSearchOptionsToAdd(self::class));
 
-        return $tab;
+        global $CFG_GLPI;
+        $current_profile_id = $_SESSION['glpiactiveprofile']['id'] ?? null;
+        // var_export($_SESSION);
+        // echo "DEBUG: Current GLPI Profile ID is: " . $current_profile_id . "<br>";
+        $itil_profile_id=6;
+        $date_mod_id='19';
+        if ($current_profile_id == $itil_profile_id) {
+            $key_to_remove = null;
+            foreach ($tab as $key => $option) {
+                if (isset($option['id']) && $option['id'] == $date_mod_id) {
+                    $key_to_remove = $key;
+                    break;
+                }
+            }
+        if ($key_to_remove !== null) {
+            unset($tab[$key_to_remove]);
+        }
     }
 
+        return $tab;
+    }
     public static function getIcon()
     {
         return "ti ti-device-laptop";
